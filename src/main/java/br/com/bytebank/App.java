@@ -2,11 +2,13 @@ package br.com.bytebank;
 
 import java.math.BigDecimal;
 
+import br.com.bytebank.model.Cliente;
 import br.com.bytebank.model.Conta;
 
 public class App {
     public static void main(String[] args) {
-        Conta conta = new Conta(1L, "Luan", new BigDecimal("100.00"));
+        Cliente cliente = new Cliente("Luan", 31, "12345678901");
+        Conta conta = new Conta(1L, cliente, new BigDecimal("100.00"));
         System.out.println(conta.getSaldo());
 
         try {
@@ -16,7 +18,7 @@ public class App {
         }
         System.out.println(conta.getSaldo());
 
-        Conta conta2 = new Conta(2L, "Luan", new BigDecimal("100.00"));
+        Conta conta2 = new Conta(2L, cliente, new BigDecimal("100.00"));
 
         try {
             conta2.sacar(new BigDecimal("150.00"));

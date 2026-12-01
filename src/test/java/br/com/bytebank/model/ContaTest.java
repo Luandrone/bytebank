@@ -125,4 +125,26 @@ public class ContaTest {
                   new Conta(1L, "Luan", null);
             });
       }
+
+      @Test 
+      public void deveRejeitarDepositoNulo(){
+            Conta conta = new Conta(1L, "Luan", new BigDecimal("100.00"));
+
+            assertThrows(IllegalArgumentException.class, () -> {
+                 conta.depositar(null); 
+            });
+
+            assertEquals(new BigDecimal("100.00"), conta.getSaldo());
+      }
+
+      @Test 
+      public void deveRejeitarSaqueNulo(){
+            Conta conta = new Conta(1L, "Luan", new BigDecimal("100.00"));
+            
+            assertThrows(IllegalArgumentException.class, () -> {
+                  conta.sacar(null);
+            });
+
+            assertEquals(new BigDecimal("100.00"), conta.getSaldo());
+      }
 }

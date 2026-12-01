@@ -26,7 +26,7 @@ public class Conta {
       }
 
       public void depositar(BigDecimal valor) {
-            if (valor.compareTo(BigDecimal.ZERO) <= 0){
+            if (valor == null || valor.compareTo(BigDecimal.ZERO) <= 0){
                   throw new IllegalArgumentException("O valor não pode ser menor ou igual a zero");
             }
             
@@ -36,7 +36,7 @@ public class Conta {
       }
 
       public void sacar(BigDecimal valor) {
-            if (valor.compareTo(BigDecimal.ZERO) <= 0){
+            if (valor == null || valor.compareTo(BigDecimal.ZERO) <= 0){
                   throw new IllegalArgumentException("O valor não pode ser menor ou igual a zero");
             }
 

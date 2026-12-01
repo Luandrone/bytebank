@@ -5,10 +5,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class ContaTest {
-      
+      Cliente cliente = new Cliente("Luan", 31, "12345678901");
+
       @Test 
       public void deveDepositarValorNaConta() {
-            Conta conta = new Conta(1L, "Luan", new BigDecimal("100.00"));
+            Conta conta = new Conta(1L, cliente, new BigDecimal("100.00"));
 
             conta.depositar(new BigDecimal("50.00"));
             assertEquals(new BigDecimal("150.00"), conta.getSaldo());
@@ -16,7 +17,7 @@ public class ContaTest {
 
       @Test
       public void deveRejeitarDepositoZero(){
-            Conta conta = new Conta(1L, "Luan", new BigDecimal("100.00"));
+            Conta conta = new Conta(1L, cliente, new BigDecimal("100.00"));
 
             assertThrows(IllegalArgumentException.class, () -> {
                   conta.depositar(new BigDecimal("0"));
@@ -28,7 +29,7 @@ public class ContaTest {
 
       @Test 
       public void deveRejeitarDepositoNegativo(){
-            Conta conta = new Conta(1L, "Luan", new BigDecimal("100.00"));
+            Conta conta = new Conta(1L, cliente, new BigDecimal("100.00"));
 
             assertThrows(IllegalArgumentException.class, () -> {
                   conta.depositar(new BigDecimal("-50.00"));
@@ -39,7 +40,7 @@ public class ContaTest {
 
       @Test
       public void deveSacarValorDaConta(){
-            Conta conta = new Conta(1L, "Luan", new BigDecimal("100.00"));
+            Conta conta = new Conta(1L, cliente, new BigDecimal("100.00"));
 
             conta.sacar(new BigDecimal("30.00"));
 
@@ -48,7 +49,7 @@ public class ContaTest {
 
       @Test 
       public void deveRejeitarSaqueMaiorQueSaldo(){
-            Conta conta = new Conta(1L, "Luan", new BigDecimal("100.00"));
+            Conta conta = new Conta(1L, cliente, new BigDecimal("100.00"));
 
             assertThrows(IllegalArgumentException.class, () -> {
                   conta.sacar(new BigDecimal("150.00"));
@@ -59,7 +60,7 @@ public class ContaTest {
 
       @Test 
       public void deveRejeitarSaqueZero(){
-            Conta conta = new Conta(1L, "Luan", new BigDecimal("100.00"));
+            Conta conta = new Conta(1L, cliente, new BigDecimal("100.00"));
 
             assertThrows(IllegalArgumentException.class, () ->{
                   conta.sacar(new BigDecimal("0"));
@@ -70,7 +71,7 @@ public class ContaTest {
 
       @Test 
       public void deveRejeitarSaqueNegativo(){
-            Conta conta = new Conta(1L, "Luan", new BigDecimal("100.00"));
+            Conta conta = new Conta(1L, cliente, new BigDecimal("100.00"));
 
             assertThrows(IllegalArgumentException.class, () -> {
                   conta.sacar(new BigDecimal("-50.00"));
@@ -81,7 +82,7 @@ public class ContaTest {
 
       @Test 
       public void devePermitirSaqueDoSaldoTotal(){
-            Conta conta = new Conta(1L, "Luan", new BigDecimal("100.00"));
+            Conta conta = new Conta(1L, cliente, new BigDecimal("100.00"));
 
             conta.sacar(new BigDecimal("100.00"));
 
@@ -90,21 +91,21 @@ public class ContaTest {
 
       @Test 
       public void devePermitirCriacaoDeContaComSaldoZero(){
-            Conta conta = new Conta(1L, "Luan", BigDecimal.ZERO);
+            Conta conta = new Conta(1L, cliente, BigDecimal.ZERO);
 
             assertEquals(new BigDecimal("0"), conta.getSaldo());
       }
 
       @Test 
-      public void rejeitarCriacaoDeContaComSaldoNegativo(){
+      public void deveRejeitarCriacaoDeContaComSaldoNegativo(){
 
             assertThrows(IllegalArgumentException.class, () -> {
-                  new Conta(1L, "Luan", new BigDecimal("-100.00"));
+                  new Conta(1L, cliente, new BigDecimal("-100.00"));
             });
       }
 
       @Test 
-      public void deveRejeitarCriacaoDeContaComTitularNulo(){
+      public void deveRejeitarCriacaoDeContaComClienteNulo(){
 
             assertThrows(IllegalArgumentException.class, () -> {
                   new Conta(1L, null, new BigDecimal("100.00"));
@@ -112,23 +113,16 @@ public class ContaTest {
       }
 
       @Test 
-      public void deveRejeitarCriacaoDeContaComTitularEmBranco(){
-            assertThrows(IllegalArgumentException.class, () -> {
-                  new Conta(1L, "    ", new BigDecimal("100.00"));
-            });
-      }
-
-      @Test 
       public void deveRejeitarCriacaoDeContaComSaldoNulo(){
             
             assertThrows(IllegalArgumentException.class, () -> {
-                  new Conta(1L, "Luan", null);
+                  new Conta(1L, cliente, null);
             });
       }
 
       @Test 
       public void deveRejeitarDepositoNulo(){
-            Conta conta = new Conta(1L, "Luan", new BigDecimal("100.00"));
+            Conta conta = new Conta(1L, cliente, new BigDecimal("100.00"));
 
             assertThrows(IllegalArgumentException.class, () -> {
                  conta.depositar(null); 
@@ -139,7 +133,7 @@ public class ContaTest {
 
       @Test 
       public void deveRejeitarSaqueNulo(){
-            Conta conta = new Conta(1L, "Luan", new BigDecimal("100.00"));
+            Conta conta = new Conta(1L, cliente, new BigDecimal("100.00"));
             
             assertThrows(IllegalArgumentException.class, () -> {
                   conta.sacar(null);

@@ -3,12 +3,12 @@ import java.math.BigDecimal;
 
 public class Conta {
       private Long id;
-      private String titular;
+      private Cliente cliente;
       private BigDecimal saldo;
 
-      public Conta(Long id, String titular, BigDecimal saldo) {
-            if (titular == null || titular.isBlank()){
-                  throw new IllegalArgumentException("Nome inválido");
+      public Conta(Long id, Cliente cliente, BigDecimal saldo) {
+            if (cliente == null){
+                  throw new IllegalArgumentException("Cliente obrigatório");
             }
 
             if (saldo == null || saldo.compareTo(BigDecimal.ZERO) < 0){
@@ -16,7 +16,7 @@ public class Conta {
             }
 
             this.id = id;
-            this.titular = titular;
+            this.cliente = cliente;
             this.saldo = saldo;
             
       }

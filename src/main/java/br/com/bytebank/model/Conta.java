@@ -1,7 +1,7 @@
 package br.com.bytebank.model;
 import java.math.BigDecimal;
 
-public class Conta {
+public abstract class Conta {
       private Long id;
       private Cliente cliente;
       private BigDecimal saldo;
@@ -47,5 +47,18 @@ public class Conta {
              
             this.saldo = this.saldo.subtract(valor);
             
+      }
+
+      public void transferir(BigDecimal valor, Conta conta){
+            if (conta == null) {
+                  throw new IllegalArgumentException("Conta destino obrigatória");
+            }
+
+            if (valor == null || valor.compareTo(BigDecimal.ZERO) <= 0){
+                  throw new IllegalArgumentException("O valor não pode ser menor ou igual a zero");
+            }
+
+            this.sacar(valor);
+            conta.depositar(valor);
       }
 }

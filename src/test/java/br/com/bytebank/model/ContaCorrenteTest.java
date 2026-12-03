@@ -107,4 +107,12 @@ public class ContaCorrenteTest {
             assertEquals(new BigDecimal("100.00"), contaCorrente.getSaldo());
             assertEquals(new BigDecimal("50.00"), contaPoupanca.getSaldo());
       }
+
+      @Test 
+      public void deveRetornarTipoContaCorrente(){
+            Cliente cliente = new Cliente("Luan", 31, "12345678901");
+            ContaCorrente contaCorrente = new ContaCorrente(1L, cliente, new BigDecimal("100.00"));
+
+            assertEquals("Conta Corrente", contaCorrente.getTipo());
+      }
 }

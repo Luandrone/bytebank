@@ -26,4 +26,13 @@ public class ContaPoupancaTest {
 
             assertEquals(new BigDecimal("70.00"), contaPoupanca.getSaldo());
       }
+
+      @Test 
+      public void deveRetornarTipoContaPoupanca(){
+            Cliente cliente = new Cliente("Luan", 31, "12345678901");
+            ContaPoupanca contaPoupanca = new ContaPoupanca(1L, cliente, new BigDecimal("100.00")); 
+
+            assertEquals("Conta Poupança", contaPoupanca.getTipo());
+
+      }
 }

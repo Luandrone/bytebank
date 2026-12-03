@@ -141,4 +141,13 @@ public class ContaTest {
 
             assertEquals(new BigDecimal("100.00"), conta.getSaldo());
       }
+
+      @Test 
+      public void deveIdentificarTiposDiferentesPorReferenciaConta(){
+            Conta conta = new ContaCorrente(1L, cliente, new BigDecimal("100.00"));
+            Conta conta2 = new ContaPoupanca(2L, cliente, new BigDecimal("100.00"));
+
+            assertEquals("Conta Corrente", conta.getTipo());
+            assertEquals("Conta Poupança", conta2.getTipo());
+      }
 }

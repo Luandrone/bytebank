@@ -61,4 +61,6 @@ public abstract class Conta {
             this.sacar(valor);
             conta.depositar(valor);
       }
+
+      public abstract String getTipo();
 }
